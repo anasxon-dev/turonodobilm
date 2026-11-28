@@ -194,6 +194,8 @@ button {
   opacity: 0.7;
 }
 .section-night .eyebrow,
+.page-top .eyebrow,
+.not-found .eyebrow,
 .hero .eyebrow,
 .inner-hero .eyebrow {
   color: var(--gold);
@@ -568,7 +570,11 @@ button {
 .hero-image {
   object-fit: cover;
   object-position: 60% center;
-  animation: kenburns 22s var(--ease) both;
+}
+@media (min-width: 768px) {
+  .hero-image {
+    animation: kenburns 22s var(--ease) both;
+  }
 }
 .hero-shade {
   position: absolute;
@@ -672,8 +678,7 @@ button {
   padding: 7px 14px;
   border-radius: 999px;
   border: 1px solid rgba(215, 179, 106, 0.35);
-  background: rgba(11, 15, 14, 0.4);
-  backdrop-filter: blur(6px);
+  background: rgba(11, 15, 14, 0.55);
   font-size: 13px;
   font-weight: 600;
   color: rgba(245, 241, 234, 0.9);
@@ -1060,6 +1065,7 @@ button {
 }
 .seal-center strong {
   font-family: var(--font-display);
+  font-weight: 600;
   font-size: 20px;
   color: var(--on-dark);
 }

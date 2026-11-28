@@ -4,16 +4,17 @@ import { LanguageProvider } from '@/components/site/language-provider'
 import { MobileActionBar, SiteFooter } from '@/components/site/site-footer'
 import './globals.css'
 
+// Only the Latin files are preloaded; Cyrillic/Latin-ext files still load on demand (RU text).
 const display = Playfair_Display({
-  subsets: ['latin', 'latin-ext', 'cyrillic'],
-  weight: ['500', '600', '700'],
+  subsets: ['latin'],
+  weight: ['600'],
   style: ['normal', 'italic'],
   variable: '--font-display',
   display: 'swap',
 })
 
 const body = Manrope({
-  subsets: ['latin', 'latin-ext', 'cyrillic'],
+  subsets: ['latin'],
   variable: '--font-body',
   display: 'swap',
 })
