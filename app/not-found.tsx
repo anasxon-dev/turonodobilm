@@ -1,5 +1,25 @@
-import Link from 'next/link'
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import logo from "@/public/images/turon-logo.webp";
+import { SiteHeader } from "@/components/site/site-header";
+import { useSite } from "@/components/site/language-provider";
 
 export default function NotFound() {
-  return <main className="not-found"><img src="/images/turon-logo.webp" alt="Turon Odob-Ilm" /><p className="section-label">404 / SAHIFA TOPILMADI</p><h1>Bu sahifa mavjud emas.</h1><p>Manzilni tekshiring yoki bosh sahifaga qayting.</p><Link className="button button-gold" href="/">Bosh sahifaga qaytish</Link></main>
+  const { t } = useSite();
+  return (
+    <>
+      <SiteHeader />
+      <main id="main" className="not-found">
+        <Image src={logo} alt="" width={120} height={120} />
+        <p className="eyebrow">{t.notFound.label}</p>
+        <h1 className="display-2">{t.notFound.title}</h1>
+        <p>{t.notFound.text}</p>
+        <Link className="btn btn-gold" href="/">
+          {t.notFound.home}
+        </Link>
+      </main>
+    </>
+  );
 }
