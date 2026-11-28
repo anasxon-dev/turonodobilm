@@ -145,6 +145,10 @@ test('toSegments drops control hashtags but keeps other text', () => {
   const segs = toSegments(text, tags(text), ['sayt', 'tadbir'])
   assert.equal(segs.map((s) => s.text).join(''), 'Bayram')
 })
+test('toSegments hides control hashtags even when entities are missing (scrape/seed)', () => {
+  const segs = toSegments('Bayram o‘tdi #sayt #tadbir\n#maktab', [], ['sayt', 'tadbir'])
+  assert.equal(segs.map((s) => s.text).join(''), 'Bayram o‘tdi\n#maktab')
+})
 test('toSegments refuses javascript: links', () => {
   const text = 'Bosing'
   const segs = toSegments(text, [{ type: 'text_link', offset: 0, length: 6, url: 'javascript:alert(1)' }], [])

@@ -42,10 +42,6 @@ export const viewport: Viewport = { colorScheme: 'light', themeColor: '#0b0f0e' 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="uz" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
-      <head>
-        {/* Lets CSS hide reveal-animated blocks only when JS is running. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-      </head>
       <body>
         <LanguageProvider>
           {children}

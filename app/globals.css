@@ -530,17 +530,19 @@ button {
   }
 }
 
-/* ---------- Reveal ---------- */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(26px);
-  transition:
-    opacity 0.9s var(--ease),
-    transform 0.9s var(--ease);
-}
-.js .reveal.is-visible {
-  opacity: 1;
-  transform: none;
+/* ---------- Reveal (only hides content when JS can reveal it) ---------- */
+@media (scripting: enabled) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 0.9s var(--ease),
+      transform 0.9s var(--ease);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ---------- Hero ---------- */
@@ -1274,7 +1276,7 @@ button {
   overflow: hidden;
   background: var(--paper);
 }
-.article-gallery.has-many figure:first-child {
+.article-gallery.is-odd figure:first-child {
   grid-column: 1 / -1;
 }
 .article-body {
@@ -2099,11 +2101,23 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .js .reveal {
-    opacity: 1;
-    transform: none;
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
   .seal-ring {
     animation: none;
   }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }

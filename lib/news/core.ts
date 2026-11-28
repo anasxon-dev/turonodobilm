@@ -39,8 +39,8 @@ function hashtagsOf(text: string, entities: TgEntity[]): string[] {
   const fromEntities = entities
     .filter((e) => e.type === 'hashtag')
     .map((e) => text.slice(e.offset + 1, e.offset + e.length))
-  const list = fromEntities.length ? fromEntities : [...text.matchAll(/#([\p{L}\p{N}_]+)/gu)].map((m) => m[1])
-  return list.map((tag) => tag.toLowerCase())
+  const fromText = [...text.matchAll(/#([\p{L}\p{N}_]+)/gu)].map((m) => m[1])
+  return [...fromEntities, ...fromText].map((tag) => tag.toLowerCase())
 }
 
 export function parseTags(text: string, entities: TgEntity[]) {
@@ -138,8 +138,15 @@ const STYLE: Record<string, keyof Segment> = {
 }
 
 /** Converts Telegram text + entities (UTF-16 offsets) into safe, plain segments. */
-export function toSegments(text: string, entities: TgEntity[], hiddenTags: string[]): Segment[] {
+export function toSegments(text: string, rawEntities: TgEntity[], hiddenTags: string[]): Segment[] {
   const hidden = new Set(hiddenTags.map((t) => t.toLowerCase()))
+  // Seed and scraped posts have no entities: find hashtags ourselves.
+  const entities = rawEntities.some((e) => e.type === 'hashtag')
+    ? rawEntities
+    : [
+        ...rawEntities,
+        ...[...text.matchAll(/#[\p{L}\p{N}_]+/gu)].map((m) => ({ type: 'hashtag', offset: m.index!, length: m[0].length })),
+      ]
   const cuts = new Set([0, text.length])
   for (const e of entities) {
     cuts.add(Math.max(0, Math.min(text.length, e.offset)))
