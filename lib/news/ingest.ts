@@ -28,15 +28,17 @@ export async function ingestUpdate({ update, headerSecret, env, store, download 
   const extracted = extractMessage(update)
   if (!extracted) return 'ignored'
   const { message } = extracted
-  // Only our own channel may write to the store.
-  if (!env.chatId || String(message.chat.id) !== env.chatId.trim()) return 'ignored'
+  // Only our own channel(s) may write to the store. TELEGRAM_CHANNEL_ID may list several, comma-separated.
+  const allowed = (env.chatId ?? '').split(',').map((id) => id.trim()).filter(Boolean)
+  if (!allowed.includes(String(message.chat.id))) return 'ignored'
 
-  const previous = await store.getMessage(message.message_id)
+  const chatId = message.chat.id
+  const previous = await store.getMessage(chatId, message.message_id)
 
   if (decideAction(message) === 'delete') {
     if (!previous) return 'ignored'
     await Promise.all(previous.images.map((image) => store.deleteImage(image.key)))
-    await store.deleteMessage(message.message_id)
+    await store.deleteMessage(chatId, message.message_id)
     return 'deleted'
   }
 
@@ -51,9 +53,14 @@ export async function ingestUpdate({ update, headerSecret, env, store, download 
   const record: StoredMessage = { ...normalized, sources, images: oldImages.filter((image) => keep.has(image.key)) }
   await store.putMessage(record)
 
-  const group = message.media_group_id
-    ? (await store.listMessages()).filter((m) => m.mediaGroupId === message.media_group_id)
-    : [record]
+  let group = [record]
+  if (message.media_group_id) {
+    const others = (await store.listMessages()).filter(
+      (m) => m.chatId === chatId && m.mediaGroupId === message.media_group_id && m.messageId !== record.messageId,
+    )
+    // Use the record we just wrote rather than trusting a listing to already include it.
+    group = [...others, record]
+  }
   const visible = group.some((m) => parseTags(m.text, m.entities).visible)
 
   for (const member of group) {

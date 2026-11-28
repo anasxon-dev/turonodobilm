@@ -7,7 +7,13 @@ export async function GET(_request: Request, { params }: { params: Promise<{ key
   const { key } = await params
   if (!IMAGE_KEY.test(key)) return new Response('Not found', { status: 404 })
 
-  const image = await getNewsStore().getImage(key)
+  let image
+  try {
+    image = await getNewsStore().getImage(key)
+  } catch (error) {
+    console.error('[news-img] storage error:', error instanceof Error ? error.message : 'unknown error')
+    return new Response('Temporarily unavailable', { status: 503, headers: { 'Retry-After': '30' } })
+  }
   if (!image) return new Response('Not found', { status: 404 })
 
   return new Response(image.bytes, {

@@ -123,3 +123,31 @@ test('an ordinary post without #sayt and no stored copy is ignored, not deleted'
   const { run } = setup()
   assert.equal(await run(post({ message_id: 71, text: 'Oddiy post' })), 'ignored')
 })
+
+test('TELEGRAM_CHANNEL_ID may list several channels separated by commas', async () => {
+  const store = new MemoryStore()
+  const download = async () => ({ bytes: new ArrayBuffer(1), contentType: 'image/jpeg' })
+  const env2 = { secret: 'top-secret', chatId: '-1001111111111, -1002222222222' }
+  const make = (chatId: number, id: number): TgUpdate => ({
+    update_id: id,
+    channel_post: { message_id: id, date: 1, chat: { id: chatId, type: 'channel' }, text: 'Yangilik #sayt' },
+  })
+  assert.equal(await ingestUpdate({ update: make(-1001111111111, 1), headerSecret: 'top-secret', env: env2, store, download }), 'stored')
+  assert.equal(await ingestUpdate({ update: make(-1002222222222, 2), headerSecret: 'top-secret', env: env2, store, download }), 'stored')
+  assert.equal(await ingestUpdate({ update: make(-1003333333333, 3), headerSecret: 'top-secret', env: env2, store, download }), 'ignored')
+})
+
+test('the same message_id in two channels does not overwrite each other', async () => {
+  const store = new MemoryStore()
+  const download = async () => ({ bytes: new ArrayBuffer(1), contentType: 'image/jpeg' })
+  const env2 = { secret: 'top-secret', chatId: '-1001111111111,-1002222222222' }
+  const make = (chatId: number, username: string, text: string): TgUpdate => ({
+    update_id: 1,
+    channel_post: { message_id: 7, date: 1, chat: { id: chatId, type: 'channel', username }, text },
+  })
+  await ingestUpdate({ update: make(-1001111111111, 'kanal_a', 'A yangilik #sayt'), headerSecret: 'top-secret', env: env2, store, download })
+  await ingestUpdate({ update: make(-1002222222222, 'kanal_b', 'B yangilik #sayt'), headerSecret: 'top-secret', env: env2, store, download })
+  const { groupPosts } = await import('./core.ts')
+  const posts = groupPosts(await store.listMessages())
+  assert.deepEqual(posts.map((p) => p.id).sort(), ['kanal_a-7', 'kanal_b-7'])
+})

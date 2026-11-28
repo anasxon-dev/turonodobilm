@@ -179,7 +179,7 @@ test('groupPosts merges an album whose caption is on the last photo', () => {
     stored({ messageId: 12, mediaGroupId: 'A', text: caption, entities: tags(caption), images: [{ key: 'a3', width: 1, height: 1 }] }),
   ])
   assert.equal(posts.length, 1)
-  assert.equal(posts[0].id, '10')
+  assert.equal(posts[0].id, 'turonodobilm-10')
   assert.equal(posts[0].title, 'Sport bayrami')
   assert.deepEqual(posts[0].images.map((i) => i.key), ['a1', 'a2', 'a3'])
   assert.deepEqual(posts[0].categories, ['tadbir'])
@@ -197,7 +197,7 @@ test('groupPosts puts pinned first, then newest first', () => {
     stored({ messageId: 2, date: 300, text: t2, entities: tags(t2) }),
     stored({ messageId: 3, date: 50, text: t3, entities: tags(t3) }),
   ])
-  assert.deepEqual(posts.map((p) => p.id), ['3', '2', '1'])
+  assert.deepEqual(posts.map((p) => p.id), ['turonodobilm-3', 'turonodobilm-2', 'turonodobilm-1'])
   assert.equal(posts[0].pinned, true)
 })
 test('groupPosts truncates a long single-line text into title and keeps full body', () => {

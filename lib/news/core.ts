@@ -226,7 +226,7 @@ function splitTitle(segments: Segment[]): { title: string; body: Segment[] } {
 export function groupPosts(messages: StoredMessage[]): NewsPost[] {
   const groups = new Map<string, StoredMessage[]>()
   for (const m of messages) {
-    const key = m.mediaGroupId ? `g:${m.mediaGroupId}` : `m:${m.messageId}`
+    const key = m.mediaGroupId ? `g:${m.chatId}:${m.mediaGroupId}` : `m:${m.chatId}:${m.messageId}`
     groups.set(key, [...(groups.get(key) ?? []), m])
   }
 
@@ -248,7 +248,8 @@ export function groupPosts(messages: StoredMessage[]): NewsPost[] {
     const first = group[0]
 
     posts.push({
-      id: String(first.messageId),
+      // Readable, unique across channels: "<channel>-<message id>".
+      id: `${first.channelUsername || 'post'}-${first.messageId}`,
       date: Math.min(...group.map((m) => m.date)),
       title,
       body,

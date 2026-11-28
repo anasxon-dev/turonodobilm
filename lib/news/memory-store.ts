@@ -2,11 +2,11 @@ import type { StoredMessage } from './types.ts'
 
 export type StoredImage = { bytes: ArrayBuffer; contentType: string }
 
-/** Persistence used by the news pipeline. One record per Telegram message. */
+/** Persistence used by the news pipeline. One record per Telegram message (keyed by channel + message id). */
 export interface NewsStore {
-  getMessage(messageId: number): Promise<StoredMessage | null>
+  getMessage(chatId: number, messageId: number): Promise<StoredMessage | null>
   putMessage(message: StoredMessage): Promise<void>
-  deleteMessage(messageId: number): Promise<void>
+  deleteMessage(chatId: number, messageId: number): Promise<void>
   listMessages(): Promise<StoredMessage[]>
   putImage(key: string, image: StoredImage): Promise<void>
   getImage(key: string): Promise<StoredImage | null>
@@ -18,17 +18,17 @@ export const IMAGE_KEY = /^[A-Za-z0-9_-]{1,128}\.(jpg|png|webp)$/
 
 /** In-memory store for tests. */
 export class MemoryStore implements NewsStore {
-  private messages = new Map<number, StoredMessage>()
+  private messages = new Map<string, StoredMessage>()
   private images = new Map<string, StoredImage>()
 
-  async getMessage(id: number) {
-    return this.messages.get(id) ?? null
+  async getMessage(chatId: number, id: number) {
+    return this.messages.get(`${chatId}_${id}`) ?? null
   }
   async putMessage(message: StoredMessage) {
-    this.messages.set(message.messageId, structuredClone(message))
+    this.messages.set(`${message.chatId}_${message.messageId}`, structuredClone(message))
   }
-  async deleteMessage(id: number) {
-    this.messages.delete(id)
+  async deleteMessage(chatId: number, id: number) {
+    this.messages.delete(`${chatId}_${id}`)
   }
   async listMessages() {
     return [...this.messages.values()]
