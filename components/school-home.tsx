@@ -129,7 +129,7 @@ export function SchoolHome() {
       <header className="site-header">
         <div className="container nav-wrap">
           <a href="#top" className="brand" aria-label="Turon Odob-Ilm">
-            <img src="/turon-logo.png" alt="Turon Odob-Ilm" />
+            <img src="/images/turon-logo.webp" alt="Turon Odob-Ilm" />
           </a>
           <nav
             className={`nav-links ${menuOpen ? "open" : ""}`}
@@ -576,7 +576,7 @@ export function SchoolHome() {
         <div className="container footer-grid">
           <div>
             <img
-              src="/turon-logo.png"
+              src="/images/turon-logo.webp"
               alt="Turon Odob-Ilm"
               className="footer-logo"
             />

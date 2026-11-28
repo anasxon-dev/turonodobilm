@@ -74,7 +74,7 @@ export function PageShell({ type }: { type: PageType }) {
       <header className="site-header inner-nav">
         <div className="container nav-wrap">
           <Link href="/" className="brand" aria-label="Turon Odob-Ilm">
-            <img src="/turon-logo.png" alt="Turon Odob-Ilm" />
+            <img src="/images/turon-logo.webp" alt="Turon Odob-Ilm" />
           </Link>
           <nav
             className={`nav-links ${menuOpen ? "open" : ""}`}

@@ -6,19 +6,18 @@ export const schoolFacts = [
 ]
 
 export const programs = [
-  { range: '1–4', title: 'Boshlang‘ich ta’lim', text: 'Asosiy bilimlar, o‘qishga qiziqish va mustahkam odatlar uchun poydevor.', image: 'https://turonodobilm.lovable.app/__l5e/assets-v1/8fe23003-d3f0-403b-aa12-1bbbbc5481cf/students-attentive.jpg' },
-  { range: '5–9', title: 'Umumiy o‘rta ta’lim', text: 'Fanlararo fikrlash, til va raqamli ko‘nikmalarni chuqurlashtirish.', image: 'https://turonodobilm.lovable.app/__l5e/assets-v1/409c4bac-440f-4dc4-91d2-6e9d44e736bb/classroom-branded.jpg' },
-  { range: '10–11', title: 'Yuqori sinflar', text: 'Mustaqil qaror, akademik tayyorgarlik va keyingi bosqichga yo‘nalish.', image: 'https://turonodobilm.lovable.app/__l5e/assets-v1/625d969e-2ece-4ecd-a9fa-87321c5d84cc/it-lab-active.jpg' },
+  { range: '1–4', title: 'Boshlang‘ich ta’lim', text: 'Asosiy bilimlar, o‘qishga qiziqish va mustahkam odatlar uchun poydevor.', image: '/images/students.webp' },
+  { range: '5–9', title: 'Umumiy o‘rta ta’lim', text: 'Fanlararo fikrlash, til va raqamli ko‘nikmalarni chuqurlashtirish.', image: '/images/classroom.webp' },
+  { range: '10–11', title: 'Yuqori sinflar', text: 'Mustaqil qaror, akademik tayyorgarlik va keyingi bosqichga yo‘nalish.', image: '/images/it-lab.webp' },
 ]
 
 export const schoolImages = {
-  hero: 'https://turonodobilm.lovable.app/__l5e/assets-v1/8fe23003-d3f0-403b-aa12-1bbbbc5481cf/students-attentive.jpg',
-  classroom: 'https://turonodobilm.lovable.app/__l5e/assets-v1/409c4bac-440f-4dc4-91d2-6e9d44e736bb/classroom-branded.jpg',
-  it: 'https://turonodobilm.lovable.app/__l5e/assets-v1/625d969e-2ece-4ecd-a9fa-87321c5d84cc/it-lab-active.jpg',
-  facade: 'https://turonodobilm.lovable.app/__l5e/assets-v1/c52ef57e-b881-4689-b826-c79c58a94d75/facade.jpg',
-  parents: 'https://turonodobilm.lovable.app/assets/life-parents-yZ6LsEAW.jpg',
-  building: '/school-building.png',
-  computerClass: '/computer-class.png',
+  hero: '/images/students.webp',
+  classroom: '/images/classroom.webp',
+  it: '/images/it-lab.webp',
+  facade: '/images/facade.webp',
+  building: '/images/school-building.webp',
+  computerClass: '/images/computer-class.webp',
 }
 
 export const results = [
