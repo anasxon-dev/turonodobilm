@@ -23,11 +23,15 @@ export async function GET() {
     CONTEXT: process.env.CONTEXT ?? null,
     NODE_ENV: process.env.NODE_ENV ?? null,
   }
+  const store = getStore('news')
   const results = [
-    await probe('eventual.list', () => getStore('news').list({ prefix: 'msg/' }).then((r) => r.blobs.length)),
-    await probe('eventual.get-missing', () => getStore('news').get('img/x.jpg')),
-    await probe('strong.list', () => getStore({ name: 'news', consistency: 'strong' }).list({ prefix: 'msg/' }).then((r) => r.blobs.length)),
-    await probe('strong.getWithMetadata-missing', () => getStore({ name: 'news', consistency: 'strong' }).getWithMetadata('img/x.jpg', { type: 'arrayBuffer' })),
+    await probe('set diag/x', () => store.set('diag/x', 'hello', { metadata: { a: 1 } }).then(() => 'ok')),
+    await probe('get existing', () => store.get('diag/x')),
+    await probe('getWithMetadata existing', () => store.getWithMetadata('diag/x').then((r) => r?.metadata)),
+    await probe('getMetadata missing', () => store.getMetadata('diag/missing')),
+    await probe('list prefix missing', () => store.list({ prefix: 'diag/missing' }).then((r) => r.blobs.length)),
+    await probe('get missing', () => store.get('diag/missing')),
+    await probe('delete diag/x', () => store.delete('diag/x').then(() => 'ok')),
   ]
   return Response.json({ env, results })
 }
