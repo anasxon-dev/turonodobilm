@@ -60,7 +60,7 @@ test('editing #sayt away deletes the stored post', async () => {
 
 test('a post without #sayt is never stored', async () => {
   const { store, downloads, run } = setup()
-  assert.equal(await run(post({ caption: 'Ichki', photo })), 'deleted')
+  assert.equal(await run(post({ caption: 'Ichki', photo })), 'ignored')
   assert.equal((await store.listMessages()).length, 0)
   assert.deepEqual(downloads, [])
 })
@@ -72,4 +72,54 @@ test('video posts keep only the thumbnail', async () => {
   assert.equal(saved.hasVideo, true)
   assert.deepEqual(saved.images.map((i) => i.key), ['UT.jpg'])
   assert.deepEqual(downloads, ['T'])
+})
+
+// ---------- review fixes: image lifecycle ----------
+const albumPart = (id: number, extra: Partial<TgMessage> = {}) =>
+  post({ message_id: id, media_group_id: 'ALB', photo: [{ file_id: `F${id}`, file_unique_id: `U${id}`, width: 800, height: 600 }], ...extra })
+
+test('album photos are not downloaded until the group carries #sayt', async () => {
+  const { store, downloads, run } = setup()
+  await run(albumPart(31))
+  await run(albumPart(32))
+  assert.deepEqual(downloads, [])
+  assert.equal(await store.getImage('U31.jpg'), null)
+
+  await run(albumPart(33, { caption: 'Bayram #sayt' }))
+  assert.deepEqual([...downloads].sort(), ['F31', 'F32', 'F33'])
+  const { groupPosts } = await import('./core.ts')
+  const [album] = groupPosts(await store.listMessages())
+  assert.deepEqual(album.images.map((i) => i.key), ['U31.jpg', 'U32.jpg', 'U33.jpg'])
+})
+
+test('an album never tagged #sayt keeps no photos at all', async () => {
+  const { store, downloads, run } = setup()
+  await run(albumPart(41, { caption: 'Ichki albom' }))
+  await run(albumPart(42))
+  assert.deepEqual(downloads, [])
+  assert.equal(await store.getImage('U41.jpg'), null)
+})
+
+test('editing #sayt away from an album caption deletes all its photos', async () => {
+  const { store, run } = setup()
+  await run(albumPart(51))
+  await run(albumPart(52, { caption: 'Bayram #sayt' }))
+  assert.ok(await store.getImage('U51.jpg'))
+  const editedUpdate = { update_id: 9, edited_channel_post: (albumPart(52, { caption: 'Bayram', edit_date: 1_700_000_200 }).channel_post)! }
+  await run(editedUpdate)
+  assert.equal(await store.getImage('U51.jpg'), null)
+  assert.equal(await store.getImage('U52.jpg'), null)
+})
+
+test('removing #sayt from a single post deletes its photo too', async () => {
+  const { store, run } = setup()
+  await run(post({ message_id: 61, caption: 'Rasm #sayt', photo }))
+  assert.ok(await store.getImage('U1.jpg'))
+  assert.equal(await run(post({ message_id: 61, caption: 'Rasm', photo }, true)), 'deleted')
+  assert.equal(await store.getImage('U1.jpg'), null)
+})
+
+test('an ordinary post without #sayt and no stored copy is ignored, not deleted', async () => {
+  const { run } = setup()
+  assert.equal(await run(post({ message_id: 71, text: 'Oddiy post' })), 'ignored')
 })

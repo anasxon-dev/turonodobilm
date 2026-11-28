@@ -13,8 +13,9 @@ export async function GET(_request: Request, { params }: { params: Promise<{ key
   return new Response(image.bytes, {
     headers: {
       'Content-Type': image.contentType,
-      // Keys are Telegram file_unique_id values, so content at a key never changes.
-      'Cache-Control': 'public, max-age=31536000, immutable',
+      // Short cache: when #sayt is removed the photo is deleted, and copies must expire soon.
+      'Cache-Control': 'public, max-age=600',
+      'Netlify-CDN-Cache-Control': 'public, max-age=3600',
       'X-Content-Type-Options': 'nosniff',
     },
   })

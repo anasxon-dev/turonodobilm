@@ -20,12 +20,18 @@ export const LANG_TAGS: NewsLang[] = ['uz', 'ru', 'en']
 export const CONTROL_TAGS = [VISIBLE_TAG, PIN_TAG, ...CATEGORY_TAGS, ...LANG_TAGS]
 
 // ---------- auth ----------
-export function isAuthorized(headerSecret: string | null, envSecret: string | undefined, chatId: number, envChatId: string | undefined) {
-  if (!envSecret || !headerSecret || !envChatId) return false
+/** Constant-time check of Telegram's X-Telegram-Bot-Api-Secret-Token header. */
+export function isSecretValid(headerSecret: string | null | undefined, envSecret: string | undefined) {
+  if (!envSecret || !headerSecret) return false
   const a = Buffer.from(headerSecret)
   const b = Buffer.from(envSecret)
-  if (a.length !== b.length || !timingSafeEqual(a, b)) return false
-  return String(chatId) === envChatId.trim()
+  return a.length === b.length && timingSafeEqual(a, b)
+}
+
+/** Cuts to at most `max` characters without splitting emoji (surrogate pairs). */
+function clip(text: string, max: number) {
+  const chars = Array.from(text)
+  return chars.length > max ? chars.slice(0, max).join('') : text
 }
 
 export function extractMessage(update: TgUpdate): { message: TgMessage; edited: boolean } | null {
@@ -211,8 +217,9 @@ function splitTitle(segments: Segment[]): { title: string; body: Segment[] } {
     return { title: firstLine, body }
   }
   if (firstLine.length <= TITLE_MAX) return { title: firstLine, body: [] }
-  const cut = firstLine.slice(0, TITLE_MAX)
-  const atWord = cut.slice(0, Math.max(cut.lastIndexOf(' '), 60)).trimEnd()
+  const cut = clip(firstLine, TITLE_MAX)
+  const space = cut.lastIndexOf(' ')
+  const atWord = (space > 40 ? cut.slice(0, space) : cut).trimEnd()
   return { title: `${atWord}…`, body: segments }
 }
 
@@ -245,7 +252,7 @@ export function groupPosts(messages: StoredMessage[]): NewsPost[] {
       date: Math.min(...group.map((m) => m.date)),
       title,
       body,
-      excerpt: plainBody.length > 180 ? `${plainBody.slice(0, 177).trimEnd()}…` : plainBody,
+      excerpt: Array.from(plainBody).length > 180 ? `${clip(plainBody, 177).trimEnd()}…` : plainBody,
       lang: tags.langOverride ?? detectLang(main.text),
       pinned: tags.pinned,
       categories: tags.categories,

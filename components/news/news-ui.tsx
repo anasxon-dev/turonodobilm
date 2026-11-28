@@ -5,31 +5,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Pin, Play, Send, Share2 } from "lucide-react";
 import logo from "@/public/images/turon-logo.webp";
+import { displayTitle, formatDate } from "@/lib/news/format";
 import { newsImageSrc } from "@/lib/news/image-src";
 import type { NewsPost, Segment } from "@/lib/news/types";
-import type { Language } from "@/lib/site-data";
 import { officialContact } from "@/lib/site-data";
 import { Reveal } from "@/components/site/reveal";
 import { useSite } from "@/components/site/language-provider";
 
-// Own month names: browsers ship different Intl data for Uzbek (some print "M11"),
-// which would also make server and client HTML differ.
-const MONTHS: Record<Language, string[]> = {
-  uz: ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avgust", "sentabr", "oktabr", "noyabr", "dekabr"],
-  ru: ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
-  en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
-};
-
-export function formatDate(unix: number, lang: Language) {
-  // Asia/Tashkent is UTC+5 all year (no DST).
-  const date = new Date((unix + 5 * 3600) * 1000);
-  const day = date.getUTCDate();
-  const month = MONTHS[lang][date.getUTCMonth()];
-  const year = date.getUTCFullYear();
-  if (lang === "uz") return `${day}-${month}, ${year}`;
-  if (lang === "ru") return `${day} ${month} ${year}`;
-  return `${day} ${month} ${year}`;
-}
+export { formatDate };
 
 /** Renders Telegram-formatted text as React elements only (no raw HTML). */
 export function NewsBody({ segments }: { segments: Segment[] }) {
@@ -48,6 +31,12 @@ export function NewsBody({ segments }: { segments: Segment[] }) {
             <a href={segment.href} target="_blank" rel="noopener noreferrer nofollow ugc">
               {node}
             </a>
+          );
+        if (segment.spoiler)
+          node = (
+            <span className="spoiler" tabIndex={0}>
+              {node}
+            </span>
           );
         if (segment.quote) node = <blockquote>{node}</blockquote>;
         return <span key={index}>{node}</span>;
@@ -81,6 +70,7 @@ export function NewsMeta({ post, dark = false }: { post: NewsPost; dark?: boolea
 }
 
 export function NewsCard({ post, priority = false }: { post: NewsPost; priority?: boolean }) {
+  const { lang } = useSite();
   const cover = post.images[0];
   return (
     <article className="news-card">
@@ -107,7 +97,7 @@ export function NewsCard({ post, priority = false }: { post: NewsPost; priority?
       <div className="news-card-body">
         <NewsMeta post={post} />
         <h3 lang={post.lang}>
-          <Link href={`/yangiliklar/${post.id}`}>{post.title}</Link>
+          <Link href={`/yangiliklar/${post.id}`}>{displayTitle(post, lang)}</Link>
         </h3>
         {post.excerpt && <p lang={post.lang}>{post.excerpt}</p>}
       </div>
@@ -165,10 +155,11 @@ export function ShareButtons({ post }: { post: NewsPost }) {
     const url = window.location.href;
     if (navigator.share) {
       try {
-        await navigator.share({ title: post.title, url });
+        await navigator.share({ title: post.title || t.news.untitled, url });
         return;
-      } catch {
-        // user cancelled — fall through to copy
+      } catch (error) {
+        // The person closed the share sheet: do nothing.
+        if (error instanceof DOMException && error.name === "AbortError") return;
       }
     }
     try {

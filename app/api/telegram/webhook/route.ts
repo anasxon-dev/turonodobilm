@@ -1,5 +1,6 @@
 import { revalidatePath, revalidateTag } from 'next/cache'
 import { NextResponse } from 'next/server'
+import { isSecretValid } from '@/lib/news/core'
 import { NEWS_TAG } from '@/lib/news/get-news'
 import { ingestUpdate } from '@/lib/news/ingest'
 import { getNewsStore } from '@/lib/news/store'
@@ -11,6 +12,10 @@ export const dynamic = 'force-dynamic'
 
 export async function POST(request: Request) {
   const headerSecret = request.headers.get('x-telegram-bot-api-secret-token')
+  // Cheap check first: requests without the secret never get their body parsed.
+  if (!isSecretValid(headerSecret, process.env.TELEGRAM_WEBHOOK_SECRET)) {
+    return NextResponse.json({ ok: false }, { status: 401 })
+  }
 
   let update: TgUpdate
   try {

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { displayTitle } from "@/lib/news/format";
 import { newsImageSrc } from "@/lib/news/image-src";
 import type { Category, NewsPost } from "@/lib/news/types";
 import { SiteHeader } from "@/components/site/site-header";
@@ -61,7 +62,8 @@ export function NewsIndex({ posts }: { posts: NewsPost[] }) {
 }
 
 export function NewsArticle({ post }: { post: NewsPost }) {
-  const { t } = useSite();
+  const { lang, t } = useSite();
+  const title = displayTitle(post, lang);
   return (
     <>
       <SiteHeader />
@@ -72,8 +74,8 @@ export function NewsArticle({ post }: { post: NewsPost }) {
               <ArrowLeft size={16} aria-hidden="true" /> {t.news.backToList}
             </Link>
             <NewsMeta post={post} dark />
-            <h1 className="display-2" lang={post.lang}>
-              {post.title}
+            <h1 className="display-2" lang={post.title ? post.lang : lang}>
+              {title}
             </h1>
           </div>
         </section>
@@ -85,7 +87,7 @@ export function NewsArticle({ post }: { post: NewsPost }) {
                   <figure key={image.key} style={{ aspectRatio: `${image.width} / ${image.height}` }}>
                     <Image
                       src={newsImageSrc(image)}
-                      alt=""
+                      alt={`${title} — ${index + 1}/${post.images.length}`}
                       fill
                       priority={index === 0}
                       sizes={index === 0 ? "(min-width: 1000px) 980px, 100vw" : "(min-width: 1000px) 490px, 50vw"}

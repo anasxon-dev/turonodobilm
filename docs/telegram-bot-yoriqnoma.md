@@ -20,10 +20,13 @@ Kanalga yozgan postingiz saytda chiqishi uchun post matniga **`#sayt`** heshtegi
 ## 3. Kanal ID raqamini bilib olish
 
 1. Kanalga istalgan post yozing (keyin o'chirib yuborsangiz ham bo'ladi).
-2. Brauzerda quyidagi manzilni oching (`<TOKEN>` o'rniga o'z tokeningizni qo'ying):
-   `https://api.telegram.org/bot<TOKEN>/getUpdates`
-3. Javobda `"chat":{"id":-100...` ni toping. `-100` bilan boshlanadigan shu raqam — kanal ID.
-   *(Agar javob bo'sh `[]` bo'lsa, yana bitta post yozing va sahifani yangilang. Agar webhook allaqachon o'rnatilgan bo'lsa, getUpdates ishlamaydi.)*
+2. PowerShell'da quyidagi buyruqni ishga tushiring (`<TOKEN>` o'rniga tokeningizni qo'ying). Tokenni brauzer manzil satriga yozmang: u brauzer tarixida qolib ketadi.
+   ```powershell
+   $token = "<TOKEN>"
+   (Invoke-RestMethod "https://api.telegram.org/bot$token/getUpdates").result | ForEach-Object { $_.channel_post.chat } | Select-Object id, title -Unique
+   ```
+3. `-100` bilan boshlanadigan `id` — kanal raqami.
+   *(Agar natija bo'sh bo'lsa, yana bitta post yozib, buyruqni qaytadan ishga tushiring. Webhook allaqachon o'rnatilgan bo'lsa, getUpdates ishlamaydi.)*
 
 ## 4. Maxfiy so'z (secret) yaratish
 
@@ -89,7 +92,8 @@ Bu heshteglar saytda ko'rinmaydi, faqat boshqaruv uchun ishlatiladi. Boshqa hesh
 - **Albom (bir nechta rasm):** `#sayt` ni albom izohiga yozing. Barcha rasmlar bitta yangilikka birlashadi.
 - **Video:** video saytda saqlanmaydi. Uning muqova rasmi va "Videoni Telegramda ko'rish" tugmasi chiqadi.
 - **Tahrirlash:** matnni tahrirlasangiz, saytda ham yangilanadi.
-- **Postni saytdan olib tashlash:** postni **tahrirlab, `#sayt` ni o'chiring**.
+- **Postni saytdan olib tashlash:** postni **tahrirlab, `#sayt` ni o'chiring**. Post darhol yo'qoladi, uning rasmlari ham serverdan o'chiriladi (brauzer va CDN keshidagi nusxalari 1 soat ichida tugaydi).
+- **Rasmlar faqat `#sayt` bo'lganda yuklanadi:** `#sayt` siz albom yoki post rasmlari saytga umuman saqlanmaydi.
   ⚠️ Telegram kanaldan post o'chirilganini botga bildirmaydi. Agar postni avval `#sayt` ni olib tashlamasdan o'chirib yuborsangiz, u saytda qolib ketadi. Bunday holatda dasturchiga murojaat qiling.
 - **Eski postlar:** bot faqat u admin bo'lgandan keyingi postlarni ko'radi. Eski postni saytga chiqarish uchun uni tahrirlab, `#sayt` qo'shing. Eski albom bo'lsa, bu usulda faqat izohli rasm keladi, shuning uchun albomni qayta post qilgan ma'qul.
 

@@ -54,6 +54,11 @@ export type StoredMessage = {
   text: string
   entities: TgEntity[]
   images: NewsImage[]
+  /**
+   * Telegram photo references (file ids, no token inside) kept so photos can be
+   * downloaded only once the post is visible, and dropped again when it is hidden.
+   */
+  sources?: TgPhotoSize[]
   hasVideo: boolean
   channelUsername: string
 }

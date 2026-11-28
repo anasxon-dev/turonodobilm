@@ -10,6 +10,7 @@ export interface NewsStore {
   listMessages(): Promise<StoredMessage[]>
   putImage(key: string, image: StoredImage): Promise<void>
   getImage(key: string): Promise<StoredImage | null>
+  deleteImage(key: string): Promise<void>
 }
 
 /** Image keys we create are "<telegram file_unique_id>.jpg". Anything else is rejected. */
@@ -37,5 +38,8 @@ export class MemoryStore implements NewsStore {
   }
   async getImage(key: string) {
     return this.images.get(key) ?? null
+  }
+  async deleteImage(key: string) {
+    this.images.delete(key)
   }
 }

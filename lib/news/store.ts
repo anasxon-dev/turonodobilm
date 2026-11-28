@@ -32,6 +32,9 @@ class NetlifyStore implements NewsStore {
     if (!result) return null
     return { bytes: result.data, contentType: String(result.metadata.contentType ?? 'image/jpeg') }
   }
+  async deleteImage(key: string) {
+    if (IMAGE_KEY.test(key)) await this.store.delete(`img/${key}`)
+  }
 }
 
 /** Local development store in .data/news (git-ignored). */
@@ -77,6 +80,11 @@ class FileStore implements NewsStore {
     } catch {
       return null
     }
+  }
+  async deleteImage(key: string) {
+    if (!IMAGE_KEY.test(key)) return
+    await rm(path.join(this.root, 'img', key), { force: true })
+    await rm(path.join(this.root, 'img', `${key}.type`), { force: true })
   }
 }
 

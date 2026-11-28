@@ -70,6 +70,7 @@ export type SiteCopy = {
     pageTitle: string;
     pageText: string;
     filterAll: string;
+    untitled: string;
   };
   voices: { reviewsLabel: string; reviewsTitle: string; teachersLabel: string; teachersTitle: string };
   branches: {
@@ -268,6 +269,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
       pageTitle: "Yangiliklar",
       pageText: "Tadbirlar, natijalar va e’lonlar — to‘g‘ridan-to‘g‘ri maktab kanalidan.",
       filterAll: "Hammasi",
+      untitled: "Maktab yangiligi",
     },
     voices: {
       reviewsLabel: "Ota-onalar fikri",
@@ -494,6 +496,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
       pageTitle: "Новости",
       pageText: "Мероприятия, результаты и объявления — прямо из канала школы.",
       filterAll: "Все",
+      untitled: "Новость школы",
     },
     voices: {
       reviewsLabel: "Отзывы родителей",
@@ -686,6 +689,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
       pageTitle: "News",
       pageText: "Events, results and announcements — straight from the school channel.",
       filterAll: "All",
+      untitled: "School news",
     },
     voices: {
       reviewsLabel: "Parents say",

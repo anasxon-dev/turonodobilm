@@ -1,6 +1,6 @@
-import { decideAction, extractMessage, isAuthorized, normalizeMessage } from './core.ts'
+import { decideAction, extractMessage, isSecretValid, normalizeMessage, parseTags } from './core.ts'
 import type { NewsStore, StoredImage } from './memory-store.ts'
-import type { NewsImage, TgPhotoSize, TgUpdate } from './types.ts'
+import type { NewsImage, StoredMessage, TgPhotoSize, TgUpdate } from './types.ts'
 
 export type IngestResult = 'unauthorized' | 'ignored' | 'stored' | 'deleted'
 
@@ -13,38 +13,65 @@ type IngestInput = {
   download: (fileId: string) => Promise<StoredImage>
 }
 
-/** Applies one Telegram update to the store. Returns what happened. */
+const keyOf = (source: TgPhotoSize) => `${source.file_unique_id}.jpg`
+
+/**
+ * Applies one Telegram update to the store.
+ *
+ * Photos follow the post's visibility: they are downloaded only while the post
+ * (or its album) carries #sayt, and deleted as soon as it no longer does.
+ */
 export async function ingestUpdate({ update, headerSecret, env, store, download }: IngestInput): Promise<IngestResult> {
   // Secret first: anything without it is not from Telegram.
-  if (!isAuthorized(headerSecret, env.secret, Number(env.chatId), env.chatId)) return 'unauthorized'
+  if (!isSecretValid(headerSecret, env.secret)) return 'unauthorized'
 
   const extracted = extractMessage(update)
   if (!extracted) return 'ignored'
   const { message } = extracted
-  if (String(message.chat.id) !== String(env.chatId).trim()) return 'ignored'
+  // Only our own channel may write to the store.
+  if (!env.chatId || String(message.chat.id) !== env.chatId.trim()) return 'ignored'
+
+  const previous = await store.getMessage(message.message_id)
 
   if (decideAction(message) === 'delete') {
+    if (!previous) return 'ignored'
+    await Promise.all(previous.images.map((image) => store.deleteImage(image.key)))
     await store.deleteMessage(message.message_id)
     return 'deleted'
   }
 
   const { photo, videoThumb, ...normalized } = normalizeMessage(message)
-  const previous = await store.getMessage(message.message_id)
-  const known = new Map((previous?.images ?? []).map((image) => [image.key, image]))
+  const sources = [photo, videoThumb].filter(Boolean) as TgPhotoSize[]
+  const keep = new Set(sources.map(keyOf))
 
-  const images: NewsImage[] = []
-  for (const size of [photo, videoThumb].filter(Boolean) as TgPhotoSize[]) {
-    const key = `${size.file_unique_id}.jpg`
-    const existing = known.get(key)
-    if (existing) {
-      images.push(existing)
-      continue
+  // If an edit replaced the photo, drop the old file.
+  const oldImages = previous?.images ?? []
+  await Promise.all(oldImages.filter((image) => !keep.has(image.key)).map((image) => store.deleteImage(image.key)))
+
+  const record: StoredMessage = { ...normalized, sources, images: oldImages.filter((image) => keep.has(image.key)) }
+  await store.putMessage(record)
+
+  const group = message.media_group_id
+    ? (await store.listMessages()).filter((m) => m.mediaGroupId === message.media_group_id)
+    : [record]
+  const visible = group.some((m) => parseTags(m.text, m.entities).visible)
+
+  for (const member of group) {
+    if (visible) {
+      const have = new Map(member.images.map((image) => [image.key, image]))
+      const missing = (member.sources ?? []).filter((source) => !have.has(keyOf(source)))
+      if (!missing.length) continue
+      for (const source of missing) {
+        await store.putImage(keyOf(source), await download(source.file_id))
+        have.set(keyOf(source), { key: keyOf(source), width: source.width, height: source.height })
+      }
+      const images: NewsImage[] = (member.sources ?? []).map((source) => have.get(keyOf(source))!).filter(Boolean)
+      await store.putMessage({ ...member, images })
+    } else if (member.images.length) {
+      await Promise.all(member.images.map((image) => store.deleteImage(image.key)))
+      await store.putMessage({ ...member, images: [] })
     }
-    const file = await download(size.file_id)
-    await store.putImage(key, file)
-    images.push({ key, width: size.width, height: size.height })
   }
 
-  await store.putMessage({ ...normalized, images })
   return 'stored'
 }

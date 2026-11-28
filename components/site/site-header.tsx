@@ -59,7 +59,7 @@ export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
         {t.skipToContent}
       </a>
       <div className="container header-row">
-        <Link href="/" className="brand" aria-label="Turon Odob-Ilm — bosh sahifa" onClick={() => setOpen(false)}>
+        <Link href="/" className="brand" aria-label="Turon Odob-Ilm" onClick={() => setOpen(false)}>
           <Image src={logo} alt="" width={52} height={52} priority />
           <span className="brand-name">
             Turon <em>Odob-Ilm</em>

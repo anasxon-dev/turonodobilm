@@ -163,9 +163,9 @@ export function AdmissionForm() {
                   {f.branch} <abbr title={f.required}>*</abbr>
                 </legend>
                 <div className="choice-row">
-                  {branches.map((branch, index) => (
+                  {branches.map((branch) => (
                     <label key={branch.name} className="choice">
-                      <input type="radio" name="branch" value={branch.name} defaultChecked={index === 0} required />
+                      <input type="radio" name="branch" value={branch.name} required />
                       <span>{branch.name}</span>
                     </label>
                   ))}

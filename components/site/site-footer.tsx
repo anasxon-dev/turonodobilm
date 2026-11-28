@@ -43,7 +43,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="container footer-bottom">
-        <span>
+        <span suppressHydrationWarning>
           © {new Date().getFullYear()} {t.footer.rights}
         </span>
         <span>{t.footer.license}</span>
@@ -65,7 +65,7 @@ export function MobileActionBar() {
         <Send size={18} aria-hidden="true" />
         {t.telegram}
       </a>
-      <Link href="/#ariza" className="action-bar-primary">
+      <Link href="/#ariza" className="action-bar-primary" prefetch={false}>
         {t.apply}
       </Link>
     </div>

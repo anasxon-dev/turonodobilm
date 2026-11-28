@@ -5,7 +5,7 @@ import {
   detectLang,
   extractMessage,
   groupPosts,
-  isAuthorized,
+  isSecretValid,
   normalizeMessage,
   parseTags,
   toSegments,
@@ -38,17 +38,16 @@ function stored(partial: Partial<StoredMessage>): StoredMessage {
 }
 
 // ---------- authorization ----------
-test('isAuthorized accepts matching secret and channel', () => {
-  assert.equal(isAuthorized('s3cret', 's3cret', CHAT, String(CHAT)), true)
+test('isSecretValid accepts the matching secret', () => {
+  assert.equal(isSecretValid('s3cret', 's3cret'), true)
 })
-test('isAuthorized rejects wrong secret', () => {
-  assert.equal(isAuthorized('nope', 's3cret', CHAT, String(CHAT)), false)
+test('isSecretValid rejects a wrong secret', () => {
+  assert.equal(isSecretValid('nope', 's3cret'), false)
 })
-test('isAuthorized rejects a foreign chat', () => {
-  assert.equal(isAuthorized('s3cret', 's3cret', -100999, String(CHAT)), false)
-})
-test('isAuthorized rejects when env secret is empty', () => {
-  assert.equal(isAuthorized('', '', CHAT, String(CHAT)), false)
+test('isSecretValid rejects when header or env secret is missing', () => {
+  assert.equal(isSecretValid('', ''), false)
+  assert.equal(isSecretValid(null, 's3cret'), false)
+  assert.equal(isSecretValid('s3cret', undefined), false)
 })
 
 // ---------- update extraction ----------
@@ -207,4 +206,23 @@ test('groupPosts truncates a long single-line text into title and keeps full bod
   assert.ok(post.title.length <= 101)
   assert.ok(post.title.endsWith('…'))
   assert.ok(post.body.map((s) => s.text).join('').startsWith('Bu juda uzun'))
+})
+
+// ---------- review fixes ----------
+test('a hashtag-only caption yields an empty title (UI supplies the fallback)', () => {
+  const caption = '#sayt #tadbir'
+  const [post] = groupPosts([stored({ messageId: 80, text: caption, entities: tags(caption), images: [{ key: 'x.jpg', width: 1, height: 1 }] })])
+  assert.equal(post.title, '')
+  assert.equal(post.excerpt, '')
+})
+test('title and excerpt truncation never split an emoji', () => {
+  const long = '🎉'.repeat(120) + ' #sayt'
+  const [post] = groupPosts([stored({ messageId: 81, text: long, entities: tags(long) })])
+  // A string is well formed when every UTF-16 surrogate is part of a pair.
+  const broken = (s: string) => !s.isWellFormed()
+  assert.ok(post.title.endsWith('…'))
+  assert.ok(!broken(post.title), 'title contains a broken surrogate pair')
+  const body = 'Sarlavha\n' + '🎈'.repeat(200) + ' #sayt'
+  const [p2] = groupPosts([stored({ messageId: 82, text: body, entities: tags(body) })])
+  assert.ok(!broken(p2.excerpt), 'excerpt contains a broken surrogate pair')
 })
