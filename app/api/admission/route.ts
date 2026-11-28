@@ -1,10 +1,15 @@
 import { NextResponse } from 'next/server'
-import { validateAdmission } from '@/lib/admission'
+import { parseScriptUrl, validateAdmission } from '@/lib/admission'
 
 export async function POST(request: Request) {
-  const scriptUrl = process.env.GOOGLE_APPS_SCRIPT_URL
+  const raw = process.env.GOOGLE_APPS_SCRIPT_URL
+  const scriptUrl = parseScriptUrl(raw)
   if (!scriptUrl) {
-    console.error('[admission] GOOGLE_APPS_SCRIPT_URL is not set')
+    // Log only the shape of the value, never the value itself.
+    console.error(
+      '[admission] GOOGLE_APPS_SCRIPT_URL is missing or not an https://script.google.com URL',
+      raw ? `(length ${raw.length}, starts with "${raw.trim().slice(0, 24)}")` : '(empty)',
+    )
     return NextResponse.json({ error: 'Admission form is not configured' }, { status: 500 })
   }
 
@@ -32,10 +37,13 @@ export async function POST(request: Request) {
       signal: AbortSignal.timeout(15000),
     })
     if (!googleResponse.ok) {
+      console.error('[admission] Apps Script responded', googleResponse.status)
       return NextResponse.json({ error: 'Google Sheets request failed' }, { status: 502 })
     }
     return NextResponse.json({ success: true })
-  } catch {
+  } catch (error) {
+    const cause = error instanceof Error && error.cause instanceof Error ? ` / cause: ${error.cause.message}` : ''
+    console.error('[admission] forward failed:', error instanceof Error ? `${error.name}: ${error.message}${cause}` : 'unknown')
     return NextResponse.json({ error: 'Unable to submit application' }, { status: 502 })
   }
 }

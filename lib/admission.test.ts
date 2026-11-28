@@ -33,3 +33,19 @@ test('trims and caps every value at 500 chars', () => {
 test('rejects non-object body', () => {
   assert.deepEqual(validateAdmission(null), { ok: false, error: 'Invalid body' })
 })
+
+import { parseScriptUrl } from './admission.ts'
+
+test('parseScriptUrl accepts a clean Apps Script URL', () => {
+  const url = 'https://script.google.com/macros/s/ABC_def-123/exec'
+  assert.equal(parseScriptUrl(url), url)
+})
+test('parseScriptUrl tolerates spaces and quotes pasted into the Netlify UI', () => {
+  assert.equal(parseScriptUrl('  "https://script.google.com/macros/s/ABC/exec"\n'), 'https://script.google.com/macros/s/ABC/exec')
+})
+test('parseScriptUrl rejects empty, non-https and other hosts', () => {
+  assert.equal(parseScriptUrl(undefined), null)
+  assert.equal(parseScriptUrl('script.google.com/macros/s/ABC/exec'), null)
+  assert.equal(parseScriptUrl('http://script.google.com/macros/s/ABC/exec'), null)
+  assert.equal(parseScriptUrl('https://evil.example/macros/s/ABC/exec'), null)
+})
