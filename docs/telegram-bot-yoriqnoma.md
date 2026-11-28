@@ -1,5 +1,11 @@
 # Telegram kanaldan saytga yangilik chiqarish — yo'riqnoma
 
+> **Tezkor yo'l:** [ertalab-qadamlar.md](ertalab-qadamlar.md) va `scripts/telegram-setup.ps1` skripti. Kanal ID'lari Netlify'ga allaqachon kiritilgan:
+> - "turon site": `-1005652093779`
+> - rasmiy kanal: `-1004453707262`
+>
+> Quyida qo'lda sozlash yo'li yozilgan.
+
 Kanalga yozgan postingiz saytda chiqishi uchun post matniga **`#sayt`** heshtegini qo'shasiz. Heshteg bo'lmasa, post faqat Telegramda qoladi.
 
 ---

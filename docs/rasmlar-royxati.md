@@ -1,34 +1,38 @@
-# Saytga kerakli rasmlar ro'yxati
+# Saytga kerakli rasmlar — suratga olish ro'yxati
 
-Hozir saytda maktabning 5 ta haqiqiy surati bor. Yangi rasm tayyor bo'lsa, `public/images/` papkasidagi **xuddi shu nomli faylni almashtiring**, kod o'zgarishi shart emas.
+Rasmlarni bitta papkaga yig'ib bering, nomlash shart emas. Qaysi rasm qaysi joyga mos kelishini o'zim tanlab, joyiga qo'yaman.
 
-Rasm talablari:
-- JPG yoki WebP formatda.
-- Uzun tomoni kamida 1920 px.
-- Yorug', tabiiy, odamlar yuzi aniq ko'rinadigan bo'lsin.
-- Telefon kamerasi yetarli. Gorizontal (landshaft) suratga oling.
+## Umumiy talablar
+- **Gorizontal** (yotiq) suratga oling. Faqat ustozlar portreti kvadrat bo'ladi.
+- Uzun tomoni **kamida 1920 px**. Hozirgi telefon kameralari yetarli.
+- **Yorug'lik:** kunduzi, deraza tomonda turib suratga oling. Chiroq ostida sariq rang chiqib qoladi.
+- **Odamlar tabiiy holatda** bo'lsin: jilmaygan, ish bilan band. Kameraga qarab "saf tortib" turgan suratlar kamroq ta'sir qiladi.
+- Har bir joy uchun **3–5 ta variant** oling, eng yaxshisini men tanlayman.
+- ⚠️ **Bolalar suratlari uchun ota-onalarning roziligini oling.**
 
-> ⚠️ Bolalar suratini saytga qo'yishdan oldin ota-onalarning roziligini oling.
+## Ro'yxat (muhimlik tartibida)
 
-| # | Fayl | Qayerda ishlatiladi | Nima bo'lishi kerak | Hozir |
-|---|---|---|---|---|
-| 1 | `students.webp` | Bosh ekran (hero), "Darsda" qadami, 1–4-sinflar kartasi, OG rasm | Darsda qiziqib o'tirgan, jilmaygan o'quvchilar; ustoz ham kadrda bo'lsa yaxshi. **Eng muhim rasm.** | bor |
-| 2 | `facade.webp` | "Ertalab" qadami, /maktab sahifasi hero'si | Ertalab darvoza oldida o'quvchilarni kutib olish lahzasi (hozir bino surati) | bor, almashtirish tavsiya etiladi |
-| 3 | `it-lab.webp` | "Til va IT" qadami, 10–11-sinflar kartasi | Kompyuter sinfida dars | bor |
-| 4 | `classroom.webp` | "Tanaffusda" qadami, 5–9-sinflar kartasi | **Tanaffus yoki hovlida o'ynayotgan, kulayotgan bolalar** (hozir bo'sh sinf surati) | bor, almashtirish tavsiya etiladi |
-| 5 | `computer-class.webp` | "Kun oxirida" qadami | Kun oxirida xayrlashish, ota-ona bolani olib ketayotgan lahza | bor (vaqtincha) |
-| 6 | `teachers/<ism>.webp` | Ustozlar bo'limi | Har bir ustozning kvadrat portreti (kamida 600×600), neytral fon | **yo'q — bo'lim yashirin** |
-| 7 | — (matn) | Ota-onalar fikri bo'limi | 3–6 ta haqiqiy fikr: ism, qaysi sinf o'quvchisining ota-onasi, filial | **yo'q — bo'lim yashirin** |
-| 8 | `hero.mp4` (ixtiyoriy) | Bosh ekran foni | 8–12 soniyalik, ovozsiz, < 3 MB video | yo'q, kerak bo'lsa qo'shamiz |
+| # | Qayerga | Nima suratga olinadi | Soni |
+|---|---|---|---|
+| 1 | **Bosh ekran** (eng muhim) | Darsda qiziqib, jilmayib o'tirgan o'quvchilar; kadrda ustoz ham bo'lsin. Keng kadr, sinf to'liq ko'rinsin. | 3–5 |
+| 2 | "Bir kun" — **Ertalab** | Darvoza yoki eshik oldida o'quvchilarni kutib olish, salomlashish. | 2–3 |
+| 3 | "Bir kun" — **Darsda** | Doska yonida ustoz, qo'l ko'targan o'quvchilar. | 2–3 |
+| 4 | "Bir kun" — **Til va IT** | Kompyuter sinfi yoki ingliz tili darsi, ekranga qarab ishlayotgan bolalar. | 2–3 |
+| 5 | "Bir kun" — **Tanaffusda** | Hovli yoki zalda kulayotgan, o'ynayotgan bolalar. | 2–3 |
+| 6 | "Bir kun" — **Kun oxirida** | Ota-ona bolani olib ketayotgan yoki xayrlashish lahzasi. | 1–2 |
+| 7 | **Ta'lim bosqichlari** | Uchta yosh guruhi: kichik sinf (1–4), o'rta sinf (5–9), katta sinf (10–11). Har biridan bitta yaxshi kadr. | 3 |
+| 8 | **Filiallar** | Har bir filial binosi tashqaridan, kunduzi: Furqat, Qo'qon, Yaypan, Oltiariq. | 4 |
+| 9 | **Ustozlar** | Har bir ustozning portreti: **kvadrat**, yelkadan yuqori, oddiy fon. Ism-familiyasi va fanini ham yozib bering. | ixtiyoriy |
+| 10 | **Natijalar** | Sertifikat ko'rsatayotgan o'quvchilar (IELTS, CEFR, olimpiada). Sertifikat matni o'qiladigan bo'lsin. | 2–4 |
+| 11 | **Ota-onalar fikri** (matn) | 3–6 ta qisqa fikr: ota-onaning ismi, farzandi qaysi sinfda, qaysi filial. | ixtiyoriy |
+| 12 | Bosh ekran **videosi** (ixtiyoriy) | 8–12 soniyalik, ovozsiz, kamerani qimirlatmasdan olingan sinf yoki hovli lavhasi. | 1 |
 
-## Ustozlar va ota-onalar fikrini qo'shish
-
-`lib/site-content.ts` faylidagi `teachers` va `parentReviews` ro'yxatlarini to'ldiring. Fayl ichida namuna yozilgan. Ro'yxat bo'sh bo'lsa, tegishli bo'lim saytda ko'rinmaydi, ya'ni o'ylab topilgan ma'lumot hech qachon chiqmaydi.
+## Hozir saytda nima bor
+Hozir saytda 5 ta haqiqiy surat ishlatilgan: sinf, IT xonasi, kompyuter sinfi, bino old tomoni va yana bitta sinf. Yangi rasmlar kelguncha sayt shu suratlar bilan to'liq ishlaydi, rasmsiz bo'sh joy qolmaydi.
+**Ustozlar** va **ota-onalar fikri** bo'limlari esa ma'lumot kelguncha yashirin turadi.
 
 ## Maktab tasdiqlashi kerak bo'lgan matnlar
-
-Quyidagi va'dalar ota-onalar uchun yozilgan. Ular maktabdagi haqiqiy holatga mos kelishi kerak, mos kelmasa `lib/site-translations.ts` faylida tahrirlang:
+Saytdagi quyidagi va'dalar haqiqatga mosligini maktab tasdiqlasin:
 - "Ustozlar har bir bolani ismi bilan taniydi".
-- "Kun salom va tabassum bilan boshlanadi, o'quvchilarni ostonada kutib olamiz".
+- "O'quvchilarni ostonada kutib olamiz".
 - "Kun davomida tanish va mas'uliyatli kattalar e'tiborida".
-- Narx bloki: narx sinf, til va filialga bog'liqligi.
