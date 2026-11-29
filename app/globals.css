@@ -2219,7 +2219,18 @@ button {
 .news-card-photo img {
   transition: transform 0.8s var(--ease);
 }
-.news-card:hover .news-card-photo img {
+.news-card-photo.is-whole .photo-main {
+  object-fit: contain;
+  padding: 14px;
+  filter: drop-shadow(0 14px 24px rgba(11, 15, 14, 0.28));
+}
+.news-card-photo .photo-backdrop {
+  object-fit: cover;
+  filter: blur(26px) saturate(1.15);
+  transform: scale(1.25);
+  opacity: 0.75;
+}
+.news-card:hover .news-card-photo .photo-main {
   transform: scale(1.04);
 }
 .photo-count {

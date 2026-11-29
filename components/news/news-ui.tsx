@@ -82,17 +82,18 @@ export function NewsCard({
   const { lang, t } = useSite();
   const cover = post.images[0];
   const more = post.images.length - 1;
+  // Square or tall pictures (posters, announcements) are shown whole on a blurred copy of
+  // themselves instead of being cropped, so no text on them gets cut off.
+  const whole = cover ? cover.height >= cover.width * 0.9 : false;
+  const sizes = featured ? "(min-width: 860px) 55vw, 92vw" : "(min-width: 1040px) 33vw, (min-width: 720px) 50vw, 92vw";
   return (
     <article className={`news-card ${featured ? "is-featured" : ""}`}>
-      <div className={`news-card-photo ${cover ? "" : "is-empty"}`}>
+      <div className={`news-card-photo ${cover ? "" : "is-empty"} ${whole ? "is-whole" : ""}`}>
+        {cover && whole && (
+          <Image className="photo-backdrop" src={newsImageSrc(cover)} alt="" fill sizes={sizes} aria-hidden="true" />
+        )}
         {cover ? (
-          <Image
-            src={newsImageSrc(cover)}
-            alt=""
-            fill
-            sizes={featured ? "(min-width: 860px) 55vw, 92vw" : "(min-width: 1040px) 33vw, (min-width: 720px) 50vw, 92vw"}
-            priority={priority}
-          />
+          <Image className="photo-main" src={newsImageSrc(cover)} alt="" fill sizes={sizes} priority={priority} />
         ) : (
           <Image src={logo} alt="" width={72} height={72} />
         )}
