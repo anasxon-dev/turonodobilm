@@ -1,8 +1,9 @@
+import { DEFAULT_CHANNEL_USERNAME } from './channel'
 import type { StoredMessage } from './types'
 
 // Sample posts shown ONLY in development while the store is empty,
 // so the news UI can be built and reviewed before the bot is connected.
-const base = { chatId: 0, entities: [], hasVideo: false, channelUsername: 'turonodobilm' }
+const base = { chatId: 0, entities: [], hasVideo: false, channelUsername: DEFAULT_CHANNEL_USERNAME }
 const day = 86400
 const now = Math.floor(Date.UTC(2026, 10, 27) / 1000)
 

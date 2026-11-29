@@ -1,5 +1,6 @@
 // Pure news logic: no I/O. Everything here is covered by core.test.ts.
 import { timingSafeEqual } from 'node:crypto'
+import { DEFAULT_CHANNEL_USERNAME } from './channel.ts'
 import type {
   Category,
   NewsLang,
@@ -259,7 +260,7 @@ export function groupPosts(messages: StoredMessage[]): NewsPost[] {
       categories: tags.categories,
       images: group.flatMap((m) => m.images),
       hasVideo: group.some((m) => m.hasVideo),
-      telegramUrl: `https://t.me/${first.channelUsername || 'turonodobilm'}/${first.messageId}`,
+      telegramUrl: `https://t.me/${first.channelUsername || DEFAULT_CHANNEL_USERNAME}/${first.messageId}`,
     })
   }
 

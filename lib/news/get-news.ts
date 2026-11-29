@@ -1,4 +1,5 @@
 import { unstable_cache } from 'next/cache'
+import { newsChannelUsername } from './channel'
 import { groupPosts } from './core'
 import { scrapeChannel } from './scrape'
 import { seedMessages } from './seed'
@@ -11,7 +12,7 @@ async function loadPosts(): Promise<NewsPost[]> {
   try {
     const messages =
       process.env.NEWS_SOURCE === 'scrape'
-        ? await scrapeChannel(process.env.TELEGRAM_CHANNEL_USERNAME || 'turonodobilm')
+        ? await scrapeChannel(newsChannelUsername())
         : await getNewsStore().listMessages()
     const posts = groupPosts(messages)
     if (!posts.length && process.env.NODE_ENV !== 'production') return groupPosts(seedMessages)

@@ -19,7 +19,7 @@ const body = Manrope({
   display: 'swap',
 })
 
-const siteUrl = process.env.SITE_URL || 'https://turonodobilm.netlify.app'
+const siteUrl = process.env.SITE_URL || 'https://turon-odobilm.netlify.app'
 
 export const metadata: Metadata = {
   title: { default: 'Turon Odob-Ilm | Xususiy maktab', template: '%s | Turon Odob-Ilm' },

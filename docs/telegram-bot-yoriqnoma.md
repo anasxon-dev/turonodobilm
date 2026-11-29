@@ -1,8 +1,7 @@
 # Telegram kanaldan saytga yangilik chiqarish — yo'riqnoma
 
-> **Tezkor yo'l:** [ertalab-qadamlar.md](ertalab-qadamlar.md) va `scripts/telegram-setup.ps1` skripti. Kanal ID'lari Netlify'ga allaqachon kiritilgan:
-> - "turon site": `-1005652093779`
-> - rasmiy kanal: `-1004453707262`
+> **Tezkor yo'l:** `scripts/telegram-setup.ps1` skripti. Barcha sozlamalar qayerda turgani: [README.md](../README.md).
+> Hozirgi kanal: **@turon_odobilm** (ID `-1005652093779`). Rasmiy kanal ID: `-1004453707262`.
 >
 > Quyida qo'lda sozlash yo'li yozilgan.
 
@@ -51,9 +50,9 @@ Netlify → sayt → **Site configuration → Environment variables** bo'limiga 
 | `TELEGRAM_BOT_TOKEN` | 1-qadamdagi token |
 | `TELEGRAM_WEBHOOK_SECRET` | 4-qadamdagi maxfiy so'z |
 | `TELEGRAM_CHANNEL_ID` | 3-qadamdagi `-100...` raqam |
-| `TELEGRAM_CHANNEL_USERNAME` | `turonodobilm` |
+| `TELEGRAM_CHANNEL_USERNAME` | `turon_odobilm` (@ belgisisiz) |
 | `GOOGLE_APPS_SCRIPT_URL` | Ariza formasining Google Apps Script manzili (**majburiy**, aks holda forma ishlamaydi) |
-| `SITE_URL` | Saytning to'liq manzili, masalan `https://turonodobilm.netlify.app` |
+| `SITE_URL` | Saytning to'liq manzili, masalan `https://turon-odobilm.netlify.app` |
 
 Keyin **Deploys → Trigger deploy** tugmasi bilan saytni qayta joylang.
 Netlify Blobs (yangiliklar va rasmlar shu yerda saqlanadi) har bir saytda bepul va avtomatik yoqilgan, alohida sozlash shart emas.
@@ -63,7 +62,7 @@ Netlify Blobs (yangiliklar va rasmlar shu yerda saqlanadi) har bir saytda bepul 
 PowerShell'da (3 ta qiymatni o'zingiznikiga almashtiring):
 
 ```powershell
-$token = "<TOKEN>"; $secret = "<SECRET>"; $site = "https://turonodobilm.netlify.app"
+$token = "<TOKEN>"; $secret = "<SECRET>"; $site = "https://turon-odobilm.netlify.app"
 Invoke-RestMethod -Method Post -Uri "https://api.telegram.org/bot$token/setWebhook" -ContentType "application/json" -Body (@{ url = "$site/api/telegram/webhook"; secret_token = $secret; allowed_updates = @("channel_post","edited_channel_post") } | ConvertTo-Json)
 ```
 
@@ -105,5 +104,5 @@ Bu heshteglar saytda ko'rinmaydi, faqat boshqaruv uchun ishlatiladi. Boshqa hesh
 
 ## Zaxira usul (bot ishlamasa)
 
-Netlify'da `NEWS_SOURCE=scrape` qo'shib, saytni qayta joylang. Shunda sayt kanalning ommaviy sahifasini (`t.me/s/turonodobilm`) o'qib, `#sayt` li postlarni ko'rsatadi.
+Netlify'da `NEWS_SOURCE=scrape` qo'shib, saytni qayta joylang. Shunda sayt kanalning ommaviy sahifasini (`t.me/s/turon_odobilm`) o'qib, `#sayt` li postlarni ko'rsatadi.
 Bu usul mo'rt: Telegram sahifa tuzilishini o'zgartirsa, ishlamay qolishi mumkin. Shuning uchun uni faqat vaqtinchalik ishlating.
