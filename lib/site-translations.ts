@@ -71,6 +71,12 @@ export type SiteCopy = {
     pageText: string;
     filterAll: string;
     untitled: string;
+    fresh: string;
+    latest: string;
+    openPhoto: string;
+    closePhoto: string;
+    prevPhoto: string;
+    nextPhoto: string;
   };
   voices: { reviewsLabel: string; reviewsTitle: string; teachersLabel: string; teachersTitle: string };
   branches: {
@@ -270,6 +276,12 @@ export const siteCopy: Record<Language, SiteCopy> = {
       pageText: "Tadbirlar, natijalar va e’lonlar — to‘g‘ridan-to‘g‘ri maktab kanalidan.",
       filterAll: "Hammasi",
       untitled: "Maktab yangiligi",
+      fresh: "Yangi",
+      latest: "Yangilik",
+      openPhoto: "Rasmni kattalashtirish",
+      closePhoto: "Yopish",
+      prevPhoto: "Oldingi rasm",
+      nextPhoto: "Keyingi rasm",
     },
     voices: {
       reviewsLabel: "Ota-onalar fikri",
@@ -497,6 +509,12 @@ export const siteCopy: Record<Language, SiteCopy> = {
       pageText: "Мероприятия, результаты и объявления — прямо из канала школы.",
       filterAll: "Все",
       untitled: "Новость школы",
+      fresh: "Новое",
+      latest: "Новость",
+      openPhoto: "Увеличить фото",
+      closePhoto: "Закрыть",
+      prevPhoto: "Предыдущее фото",
+      nextPhoto: "Следующее фото",
     },
     voices: {
       reviewsLabel: "Отзывы родителей",
@@ -690,6 +708,12 @@ export const siteCopy: Record<Language, SiteCopy> = {
       pageText: "Events, results and announcements — straight from the school channel.",
       filterAll: "All",
       untitled: "School news",
+      fresh: "New",
+      latest: "News",
+      openPhoto: "Enlarge photo",
+      closePhoto: "Close",
+      prevPhoto: "Previous photo",
+      nextPhoto: "Next photo",
     },
     voices: {
       reviewsLabel: "Parents say",

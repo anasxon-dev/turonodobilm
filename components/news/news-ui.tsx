@@ -69,22 +69,37 @@ export function NewsMeta({ post, dark = false }: { post: NewsPost; dark?: boolea
   );
 }
 
-export function NewsCard({ post, priority = false }: { post: NewsPost; priority?: boolean }) {
-  const { lang } = useSite();
+/** One post. `featured` makes the large, side-by-side card used for the newest post. */
+export function NewsCard({
+  post,
+  priority = false,
+  featured = false,
+}: {
+  post: NewsPost;
+  priority?: boolean;
+  featured?: boolean;
+}) {
+  const { lang, t } = useSite();
   const cover = post.images[0];
+  const more = post.images.length - 1;
   return (
-    <article className="news-card">
+    <article className={`news-card ${featured ? "is-featured" : ""}`}>
       <div className={`news-card-photo ${cover ? "" : "is-empty"}`}>
         {cover ? (
           <Image
             src={newsImageSrc(cover)}
             alt=""
             fill
-            sizes="(min-width: 1040px) 33vw, (min-width: 720px) 50vw, 92vw"
+            sizes={featured ? "(min-width: 860px) 55vw, 92vw" : "(min-width: 1040px) 33vw, (min-width: 720px) 50vw, 92vw"}
             priority={priority}
           />
         ) : (
           <Image src={logo} alt="" width={72} height={72} />
+        )}
+        {more > 0 && (
+          <span className="photo-count" aria-hidden="true">
+            +{more}
+          </span>
         )}
         {post.hasVideo && (
           <span className="video-badge" aria-hidden="true">
@@ -96,10 +111,13 @@ export function NewsCard({ post, priority = false }: { post: NewsPost; priority?
       </div>
       <div className="news-card-body">
         <NewsMeta post={post} />
-        <h3 lang={post.lang}>
+        <h3 lang={post.title ? post.lang : lang}>
           <Link href={`/yangiliklar/${post.id}`}>{displayTitle(post, lang)}</Link>
         </h3>
         {post.excerpt && <p lang={post.lang}>{post.excerpt}</p>}
+        <span className="news-more" aria-hidden="true">
+          {t.news.readMore} <ArrowRight size={15} />
+        </span>
       </div>
     </article>
   );
@@ -123,15 +141,31 @@ export function LatestNews({ posts }: { posts: NewsPost[] }) {
             {t.news.all} <ArrowRight size={17} aria-hidden="true" />
           </Link>
         </Reveal>
-        <div className="news-grid">
-          {posts.map((post, index) => (
-            <Reveal key={post.id} delay={index * 100}>
-              <NewsCard post={post} />
+        <NewsLayout posts={posts} />
+      </div>
+    </section>
+  );
+}
+
+/** Newest post as a large featured card, the rest in a grid below it. */
+export function NewsLayout({ posts }: { posts: NewsPost[] }) {
+  const [first, ...rest] = posts;
+  if (!first) return null;
+  return (
+    <div className="news-layout">
+      <Reveal>
+        <NewsCard post={first} featured priority />
+      </Reveal>
+      {rest.length > 0 && (
+        <div className={`news-grid ${rest.length === 2 ? "is-pair" : ""}`}>
+          {rest.map((post, index) => (
+            <Reveal key={post.id} delay={(index % 3) * 80}>
+              <NewsCard post={post} priority={index < 2} />
             </Reveal>
           ))}
         </div>
-      </div>
-    </section>
+      )}
+    </div>
   );
 }
 
