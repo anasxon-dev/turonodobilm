@@ -1,44 +1,49 @@
 import { NextResponse } from 'next/server'
-
-const GOOGLE_SCRIPT_URL =
-  process.env.GOOGLE_APPS_SCRIPT_URL ||
-  process.env.NEXT_PUBLIC_GOOGLE_APPS_SCRIPT_URL ||
-  process.env.VITE_GOOGLE_APPS_SCRIPT_URL ||
-  'https://script.google.com/macros/s/AKfycbzP2ui24NkowHGxVVVVzmF8Tx58bBKG8J7_6UbKZIBRWMtSu1Up0z5BjmPIFF3QDCUG/exec'
-
-const requiredFields = ['parentName', 'phone', 'childName', 'grade', 'language', 'branch'] as const
-
-function clean(value: unknown) {
-  return typeof value === 'string' ? value.trim().slice(0, 500) : ''
-}
+import { parseScriptUrl, validateAdmission } from '@/lib/admission'
 
 export async function POST(request: Request) {
-  try {
-    const body = (await request.json()) as Record<string, unknown>
-    const data = Object.fromEntries(
-      [...requiredFields, 'message'].map((field) => [field, clean(body[field])]),
+  const raw = process.env.GOOGLE_APPS_SCRIPT_URL
+  const scriptUrl = parseScriptUrl(raw)
+  if (!scriptUrl) {
+    // Log only the shape of the value, never the value itself.
+    console.error(
+      '[admission] GOOGLE_APPS_SCRIPT_URL is missing or not an https://script.google.com URL',
+      raw ? `(length ${raw.length}, starts with "${raw.trim().slice(0, 24)}")` : '(empty)',
     )
+    return NextResponse.json({ error: 'Admission form is not configured' }, { status: 500 })
+  }
 
-    const missingField = requiredFields.find((field) => !data[field])
-    if (missingField) {
-      return NextResponse.json({ error: `Missing field: ${missingField}` }, { status: 400 })
-    }
+  let body: unknown
+  try {
+    body = await request.json()
+  } catch {
+    return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 })
+  }
 
-    const googleResponse = await fetch(GOOGLE_SCRIPT_URL, {
+  const result = validateAdmission(body)
+  if (!result.ok) {
+    // Pretend success to bots so they don't retry with a different payload.
+    if (result.error === 'spam') return NextResponse.json({ success: true })
+    return NextResponse.json({ error: result.error }, { status: 400 })
+  }
+
+  try {
+    const googleResponse = await fetch(scriptUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(data),
+      body: JSON.stringify(result.data),
       redirect: 'follow',
       cache: 'no-store',
       signal: AbortSignal.timeout(15000),
     })
-
     if (!googleResponse.ok) {
+      console.error('[admission] Apps Script responded', googleResponse.status)
       return NextResponse.json({ error: 'Google Sheets request failed' }, { status: 502 })
     }
-
     return NextResponse.json({ success: true })
-  } catch {
+  } catch (error) {
+    const cause = error instanceof Error && error.cause instanceof Error ? ` / cause: ${error.cause.message}` : ''
+    console.error('[admission] forward failed:', error instanceof Error ? `${error.name}: ${error.message}${cause}` : 'unknown')
     return NextResponse.json({ error: 'Unable to submit application' }, { status: 502 })
   }
 }
