@@ -3,7 +3,7 @@
 Sayt manzili: **https://turon-odobilm.netlify.app**
 Hosting: Netlify. Bu repozitoriyning `main` branch'iga push qilinsa, Netlify saytni avtomatik yangilaydi.
 
-## Hamma narsa qayerda turadi
+## Hamma narsa qayerda turadiiiiiiiiiiiiii
 
 ### Netlify sozlamalari (Project configuration → Environment variables)
 
