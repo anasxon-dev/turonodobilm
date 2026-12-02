@@ -28,7 +28,11 @@ Rasmlarni bitta papkaga yig'ib bering, nomlash shart emas. Qaysi rasm qaysi joyg
 | 12 | Bosh ekran **videosi** (ixtiyoriy) | 8–12 soniyalik, ovozsiz, kamerani qimirlatmasdan olingan sinf yoki hovli lavhasi. | 1 |
 
 ## Hozir saytda nima bor
-Hozir saytda 5 ta haqiqiy surat ishlatilgan: sinf, IT xonasi, kompyuter sinfi, bino old tomoni va yana bitta sinf. Yangi rasmlar kelguncha sayt shu suratlar bilan to'liq ishlaydi, rasmsiz bo'sh joy qolmaydi.
+- Bosh ekran (`students.webp`), ichki sahifalar foni (`facade.webp`) va "Til va IT" (`it-lab.webp`) — avvalgi suratlar.
+- "Bir kun" bo'limining Ertalab, Darsda, Tanaffusda, Kun oxirida qadamlari (`day-*.webp`) va uchta ta'lim bosqichi (`stage-*.webp`) — maktabning Telegram kanalidan (@turonodobilm) olingan.
+- Kanal suratlari Telegram tomonidan **800 px** gacha kichraytirilgan. Kartalarda yetarli, lekin asl (to'liq o'lchamdagi) fayllar kelsa, shu nomlar bilan almashtirish yaxshiroq.
+
+Yangi rasmlar kelguncha sayt shu suratlar bilan to'liq ishlaydi, rasmsiz bo'sh joy qolmaydi.
 **Ustozlar** va **ota-onalar fikri** bo'limlari esa ma'lumot kelguncha yashirin turadi.
 
 ## Maktab tasdiqlashi kerak bo'lgan matnlar

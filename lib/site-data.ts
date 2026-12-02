@@ -3,6 +3,14 @@ import classroom from '@/public/images/classroom.webp'
 import itLab from '@/public/images/it-lab.webp'
 import facade from '@/public/images/facade.webp'
 import computerClass from '@/public/images/computer-class.webp'
+// From the school's Telegram channel (@turonodobilm).
+import dayMorning from '@/public/images/day-morning.webp'
+import dayLesson from '@/public/images/day-lesson.webp'
+import dayBreak from '@/public/images/day-break.webp'
+import dayEvening from '@/public/images/day-evening.webp'
+import stage1to4 from '@/public/images/stage-1-4.webp'
+import stage5to9 from '@/public/images/stage-5-9.webp'
+import stage10to11 from '@/public/images/stage-10-11.webp'
 
 export const languages = { uz: 'O‘zbekcha', ru: 'Русский', en: 'English' }
 export type Language = keyof typeof languages
@@ -20,12 +28,12 @@ export const officialContact = {
 export const schoolImages = { students, classroom, itLab, facade, computerClass }
 
 /** Photo for each step of "A day at Turon" (same order as copy.day.steps). */
-export const dayImages = [facade, students, itLab, classroom, computerClass]
+export const dayImages = [dayMorning, dayLesson, itLab, dayBreak, dayEvening]
 
 export const programs = [
-  { range: '1–4', image: students },
-  { range: '5–9', image: classroom },
-  { range: '10–11', image: itLab },
+  { range: '1–4', image: stage1to4 },
+  { range: '5–9', image: stage5to9 },
+  { range: '10–11', image: stage10to11 },
 ]
 
 export const branches = [
