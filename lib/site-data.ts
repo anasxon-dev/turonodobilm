@@ -44,4 +44,6 @@ export const branches = [
 ].map((branch) => ({
   ...branch,
   mapUrl: `https://www.google.com/maps/search/?api=1&query=${branch.lat}%2C${branch.lon}`,
+  directionsUrl:`https://www.google.com/maps/dir/?api=1&destination=${branch.lat}%2C${branch.lon}`,
+  yandexUrl: `https://yandex.uz/maps/?pt=${branch.lon}%2C${branch.lat}&z=16&l=map`,
 }))

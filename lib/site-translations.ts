@@ -85,9 +85,9 @@ export type SiteCopy = {
     text: string;
     branchLabel: string;
     addresses: string[];
-    mapLink: string;
+    directions: string;
+    yandexLink: string;
     mapAria: string;
-    region: string;
   };
   admissionInfo: {
     label: string;
@@ -292,7 +292,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
     branches: {
       label: "Filiallar",
       title: "To‘rt filial — o‘zingizga eng yaqinini tanlang.",
-      text: "Xaritadagi nuqtani bosing yoki ro‘yxatdan tanlang.",
+      text: "Uyingizga yaqin filialni tanlang — manzili va yo‘li xaritada ko‘rinadi.",
       branchLabel: "Filial",
       addresses: [
         "Farg‘ona viloyati, Furqat tumani, Yangi MFY, Surpa, 405-uy",
@@ -300,9 +300,9 @@ export const siteCopy: Record<Language, SiteCopy> = {
         "O‘zbekiston tumani, Yaypan, Ziyokor ko‘chasi",
         "Oltiariq tumani, Qapchug‘ay MFY",
       ],
-      mapLink: "Xaritada ochish",
-      mapAria: "Farg‘ona vodiysidagi filiallar xaritasi",
-      region: "Farg‘ona vodiysi",
+      directions: "Yo‘l topish",
+      yandexLink: "Yandex xaritada",
+      mapAria: "filial xaritada",
     },
     admissionInfo: {
       label: "Narx va qabul",
@@ -525,7 +525,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
     branches: {
       label: "Филиалы",
       title: "Четыре филиала — выберите ближайший.",
-      text: "Нажмите на точку на карте или выберите из списка.",
+      text: "Выберите ближайший к дому филиал — адрес и дорога видны на карте.",
       branchLabel: "Филиал",
       addresses: [
         "Ферганская область, Фуркатский район, махалля Янги, Сурпа, дом 405",
@@ -533,9 +533,9 @@ export const siteCopy: Record<Language, SiteCopy> = {
         "Узбекистанский район, Яйпан, улица Зиёкор",
         "Алтыарыкский район, махалля Капчугай",
       ],
-      mapLink: "Открыть на карте",
-      mapAria: "Карта филиалов в Ферганской долине",
-      region: "Ферганская долина",
+      directions: "Проложить маршрут",
+      yandexLink: "В Яндекс Картах",
+      mapAria: "филиал на карте",
     },
     admissionInfo: {
       label: "Цены и приём",
@@ -724,7 +724,7 @@ export const siteCopy: Record<Language, SiteCopy> = {
     branches: {
       label: "Branches",
       title: "Four branches — choose the one closest to you.",
-      text: "Tap a point on the map or pick from the list.",
+      text: "Pick the branch closest to home — its address and route show on the map.",
       branchLabel: "Branch",
       addresses: [
         "405 Surpa, Yangi MFY, Furqat district, Fergana region",
@@ -732,9 +732,9 @@ export const siteCopy: Record<Language, SiteCopy> = {
         "Ziyokor Street, Yaypan, Uzbekistan district",
         "Qapchug‘ay MFY, Oltiariq district",
       ],
-      mapLink: "Open in Maps",
-      mapAria: "Map of branches in the Fergana Valley",
-      region: "Fergana Valley",
+      directions: "Get directions",
+      yandexLink: "Open in Yandex Maps",
+      mapAria: "branch on the map",
     },
     admissionInfo: {
       label: "Fees & admission",

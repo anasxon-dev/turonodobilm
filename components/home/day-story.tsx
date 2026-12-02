@@ -47,6 +47,7 @@ export function DayStory() {
                   alt=""
                   fill
                   sizes="(min-width: 960px) 46vw, 0px"
+                  quality={90}
                   placeholder="blur"
                   className={index === active ? "is-active" : ""}
                 />
@@ -69,7 +70,7 @@ export function DayStory() {
                 className={`day-step ${index === active ? "is-active" : ""}`}
               >
                 <div className="day-step-photo">
-                  <Image src={dayImages[index]} alt={step.alt} fill sizes="(max-width: 959px) 92vw, 1px" placeholder="blur" />
+                  <Image src={dayImages[index]} alt={step.alt} fill sizes="(max-width: 959px) 92vw, 1px" quality={90} placeholder="blur" />
                 </div>
                 <p className="day-step-time">
                   <span>{String(index + 1).padStart(2, "0")}</span>

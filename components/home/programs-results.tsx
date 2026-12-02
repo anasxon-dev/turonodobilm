@@ -24,7 +24,7 @@ export function Programs() {
           {programs.map((program, index) => (
             <Reveal as="article" key={program.range} className="program-card" delay={index * 110}>
               <div className="program-photo">
-                <Image src={program.image} alt="" fill sizes="(min-width: 900px) 30vw, 92vw" placeholder="blur" />
+                <Image src={program.image} alt="" fill sizes="(min-width: 900px) 30vw, 92vw" quality={90} placeholder="blur" />
                 <span className="program-range">
                   {program.range} <small>{t.programs.gradeLabel}</small>
                 </span>
