@@ -36,25 +36,11 @@ export function Branches() {
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
-            <div className="map-footer">
-              <div>
-                <strong>{branch.name}</strong>
-                <span className="branch-address">{t.branches.addresses[active]}</span>
-              </div>
-              <div className="map-actions">
-                <a className="btn btn-dark btn-sm" href={branch.directionsUrl} target="_blank" rel="noreferrer">
-                  <Navigation size={15} aria-hidden="true" /> {t.branches.directions}
-                </a>
-                <a className="map-alt-link" href={branch.yandexUrl} target="_blank" rel="noreferrer">
-                  {t.branches.yandexLink} <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-              </div>
-            </div>
           </Reveal>
 
           <ul className="branch-list">
             {branches.map((item, index) => (
-              <li key={item.name}>
+              <li key={item.name} className={`branch-entry ${index === active ? "is-active" : ""}`}>
                 <button
                   type="button"
                   className={`branch-item ${index === active ? "is-active" : ""}`}
@@ -67,6 +53,16 @@ export function Branches() {
                     <span className="branch-address">{t.branches.addresses[index]}</span>
                   </span>
                 </button>
+                {index === active && (
+                  <div className="map-actions">
+                    <a className="btn btn-dark btn-sm" href={item.directionsUrl} target="_blank" rel="noreferrer">
+                      <Navigation size={15} aria-hidden="true" /> {t.branches.directions}
+                    </a>
+                    <a className="map-alt-link" href={item.yandexUrl} target="_blank" rel="noreferrer">
+                      {t.branches.yandexLink} <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  </div>
+                )}
               </li>
             ))}
           </ul>

@@ -1438,24 +1438,11 @@ button {
 }
 @media (min-width: 960px) {
   .map-embed {
-    aspect-ratio: 16 / 11;
+    aspect-ratio: 16 / 10;
   }
 }
-.map-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px 20px;
-  padding: 18px 20px;
-  border-top: 1px solid var(--line);
-}
-.map-footer strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-}
 .map-actions {
+  padding: 0 18px 16px 50px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1480,6 +1467,20 @@ button {
   display: grid;
   gap: 8px;
 }
+.branch-entry {
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+}
+.branch-entry:hover,
+.branch-entry.is-active {
+  background: var(--card);
+}
+.branch-entry.is-active {
+  border-color: var(--ink);
+}
 .branch-item {
   width: 100%;
   display: grid;
@@ -1487,16 +1488,9 @@ button {
   gap: 14px;
   align-items: start;
   padding: 16px 18px;
-  border-radius: var(--r);
-  border: 1px solid var(--line);
+  border: 0;
   background: transparent;
   text-align: left;
-  transition:
-    border-color 0.2s,
-    background-color 0.2s;
-}
-.branch-item:hover {
-  background: var(--card);
 }
 .branch-item strong {
   display: block;
@@ -1511,10 +1505,6 @@ button {
 .branch-item svg {
   margin-top: 3px;
   color: var(--muted);
-}
-.branch-item.is-active {
-  border-color: var(--ink);
-  background: var(--card);
 }
 .branch-item.is-active svg {
   color: var(--gold-deep);
